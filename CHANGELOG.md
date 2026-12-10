@@ -153,6 +153,10 @@ specification. Almost every entry is a defect that only appeared under real use.
 
 ### Changed
 
+- **Frontmatter `description` fields trimmed to ≤185 characters on both skills.** Harnesses that
+  budget their skill catalogue shortest-description-first silently evicted ~500-character
+  descriptions when many skills were installed; tightening both summaries keeps `wp-perf-audit`
+  and `wp-perf-fix` discoverable without dropping their trigger terms.
 - **The host-cache gate now reads the operation, not the target's type.** Change plans carry
   `target.operation` (schema 1.1), and `disable`, `deactivate` and `remove` of a page cache are
   exempt from the host-policy gate on every host. A disallowed-plugin list exists to stop a cache
@@ -212,6 +216,9 @@ specification. Almost every entry is a defect that only appeared under real use.
 
 ### Fixed
 
+- **`wp-perf-fix` runtime-requirements note said "audited" instead of "updated".** Fixed the
+  copy-paste wording in `skills/wp-perf-fix/SKILL.md` so the network-access refusal refers to
+  applying and verifying fixes rather than performing an audit.
 - **Both adversarial checkers were validating stale bytecode.** They loaded the code under test with
   `spec_from_file_location` + `exec_module`, which consults the `.pyc` cache — and that cache is
   validated on the source's `(mtime, size)`, both of which can match a file that genuinely changed:
