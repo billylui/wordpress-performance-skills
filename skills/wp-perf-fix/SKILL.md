@@ -1,6 +1,6 @@
 ---
 name: wp-perf-fix
-description: Applies performance fixes to a live WordPress site under a guarded write loop — one change at a time, each with explicit approval, a rollback snapshot captured first, a purge on the cache layer that actually holds the stale copy, and verification of what a visitor really receives. Refuses changes the site's host prohibits. Use after wp-perf-audit has produced ranked findings and the operator asks to fix, apply, optimize or implement them, or asks to improve WordPress speed by changing the site rather than only reporting on it. Requires per-change approval; never acts unilaterally.
+description: Guarded write loop for applying wp-perf-audit fixes to a live WordPress site one change at a time: preflight host-policy validation, approval, rollback snapshot, purge, and live check.
 license: GPL-2.0-or-later
 compatibility: Requires a shell, curl, and Python 3.9+, plus outbound network access and whatever access the change itself needs (wp-admin, WP-CLI, or a deploy path). Changes a live site; never runs unattended.
 ---
@@ -54,7 +54,7 @@ If the loop finds nothing, fall back to the absolute path of the directory conta
 rather than guessing — and if you genuinely cannot determine it, say so instead of proceeding.
 
 **This skill needs a shell, `curl`, `python3` (3.9+), and outbound network access to the site
-being audited.** A sandboxed runtime without network access cannot perform this audit at all;
+being updated.** A sandboxed runtime without network access cannot apply or verify fixes at all;
 say so plainly rather than reporting an unreachable site as a finding.
 
 ### 1. Plan
