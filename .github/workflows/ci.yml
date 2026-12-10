@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    # Pin 3.9 to ubuntu-24.04 because ubuntu-latest (26.04) dropped Python 3.9 prebuilds;
+    # keeping matrix keys unchanged preserves the 'checks (3.9)' / 'checks (3.13)' check names.
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:

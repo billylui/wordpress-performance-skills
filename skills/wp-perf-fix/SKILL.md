@@ -1,6 +1,6 @@
 ---
 name: wp-perf-fix
-description: Guarded write loop for applying wp-perf-audit fixes to a live WordPress site one change at a time: preflight host-policy validation, approval, rollback snapshot, purge, and live check.
+description: Guarded write loop for applying wp-perf-audit fixes to a live WordPress site one change at a time — preflight host-policy validation, approval, rollback snapshot, purge, and live check.
 license: GPL-2.0-or-later
 compatibility: Requires a shell, curl, and Python 3.9+, plus outbound network access and whatever access the change itself needs (wp-admin, WP-CLI, or a deploy path). Changes a live site; never runs unattended.
 ---
